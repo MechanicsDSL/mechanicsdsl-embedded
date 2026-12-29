@@ -4,7 +4,7 @@
 
 | Platform | Status | Integration rate | Notes |
 |----------|--------|-----------------|-------|
-| Arduino Uno R3 | ✅ Tested | 200 Hz | Single pendulum only |
+| Arduino Uno R3 | ✅ Tested | 250 Hz | Single pendulum only |
 | Arduino Mega 2560 | ✅ Tested | 200 Hz | Double pendulum supported |
 | Raspberry Pi 3B+ | ✅ Tested | 250 Hz | Requires pigpio + root |
 | Raspberry Pi 4 | ✅ Tested | 500 Hz | Cortex-A72, NEON available |

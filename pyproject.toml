@@ -25,12 +25,13 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Physics",
   "Topic :: Software Development :: Embedded Systems",
 ]
 requires-python = ">=3.9"
 dependencies = [
-  "mechanicsdsl-core>=2.1.4",
+  "mechanicsdsl-core>=2.2.1",
   "numpy>=1.24",
 ]
 
@@ -44,7 +45,7 @@ mechanicsdsl-embed = "mechanicsdsl_embedded.cli:main"
 [project.urls]
 Homepage = "https://github.com/MechanicsDSL/mechanicsdsl-embedded"
 Repository = "https://github.com/MechanicsDSL/mechanicsdsl-embedded"
-DOI = "https://doi.org/10.5281/zenodo.17771040"
+DOI = "https://doi.org/10.5281/zenodo.17771023"
 
 [tool.hatch.version]
 path = "src/mechanicsdsl_embedded/_version.py"

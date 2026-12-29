@@ -18,7 +18,7 @@ _TARGETS: Dict[str, Dict] = {
     "raspberry_pi": {
         "description": "Raspberry Pi (ARM Cortex-A, Raspbian/Ubuntu)",
         "output_ext": ".cpp",
-        "examples": ["raspberry_pi_pendulum", "raspberry_pi_double_pendulum"],
+        "examples": ["raspberrypi_pendulum", "raspberry_pi_double_pendulum"],
     },
     "arm_bare": {
         "description": "Bare-metal ARM (Cortex-M, no OS)",

@@ -35,7 +35,7 @@ sudo apt-get install pigpio libpigpio-dev cmake g++ build-essential
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 make -j$(nproc)
-sudo ./pendulum_rpi
+sudo ./pendulum_rpi          # or ./double_pendulum_rpi
 ```
 
 Output at 250 Hz: `t_s, theta, omega, energy, drift`
@@ -67,6 +67,6 @@ pytest tests/ -v
 ## Adding a New Example
 
 1. Create a new DSL specification: `examples/<n>/system.msl`
-2. Run `mechanicsdsl generate system.msl --target arduino` (or `raspberry_pi`, `cpp`)
+2. Run `mechanicsdsl-embed generate system.msl --target arduino -o build/` (`mechanicsdsl-embed targets` lists the others)
 3. Add a `README.md` documenting hardware requirements and wiring
 4. Add physics correctness tests to `tests/test_eom.py`

@@ -28,8 +28,10 @@ All examples should originate from a MechanicsDSL DSL specification. Include the
 /**
  * DSL specification:
  *   \system{...}
+ *   \defvar{...}{Angle}{rad}
+ *   \parameter{...}{...}{...}
  *   \lagrangian{...}
- *   \target{arduino}
+ *   \initial{...}
  */
 ```
 

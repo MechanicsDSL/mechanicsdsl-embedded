@@ -48,6 +48,7 @@ docker run --rm \
             -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ \
             -DCMAKE_SYSTEM_NAME=Linux \
             -DCMAKE_SYSTEM_PROCESSOR=armv7l \
+            -DPIGPIO_ROOT=/opt/pigpio \
             2>&1 &&
         make -j\$(nproc) 2>&1
     "

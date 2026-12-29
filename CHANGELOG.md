@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- New README.
+- Requires `mechanicsdsl-core>=2.2.1`. Earlier versions simulate a coordinate declared as `Length` wrongly while reporting success.
+- The DOI is now the one that always resolves to the latest version.
+
+### Fixed
+- The Raspberry Pi build failed: `CMakeLists.txt` named a folder that does not exist, used `-mfpu` on 64-bit ARM, and used `-march=native` when cross-compiling. Both Raspberry Pi examples now build for 32-bit and 64-bit ARM.
+- The cross-compilation image had no pigpio for the target, so the build could not link.
+- `examples` in the target list named a folder that does not exist.
+- DSL examples in the documentation and source comments now compile as written.
+
 ## [0.2.0] - 2026-11-14
 
 ### Added
@@ -19,7 +32,7 @@
 - Dependabot (pip and GitHub Actions), issue and PR templates, pre-commit config, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
 - Single-source version (`_version.py`, read by hatch); requires `mechanicsdsl-core>=2.1.4`.
 
-## [Unreleased]
+## Before 0.2.0
 
 ### Added
 - `examples/arduino_pendulum/pendulum_realtime.ino` — MPU6050 + RK4 at 250 Hz

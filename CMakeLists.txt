@@ -9,21 +9,28 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# ARM NEON optimisation flags for Raspberry Pi 3B+/4
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "arm|aarch64")
-  set(CMAKE_CXX_FLAGS_RELEASE "-O3 -march=native -mfpu=neon -ffast-math")
-  message(STATUS "ARM/NEON optimisations enabled")
-else()
-  set(CMAKE_CXX_FLAGS_RELEASE "-O3 -march=native -ffast-math")
+# Optimisation flags. 64-bit ARM always has NEON and rejects -mfpu; a cross
+# compiler rejects -march=native.
+set(MDSL_FLAGS "-O3 -ffast-math")
+if(NOT CMAKE_CROSSCOMPILING)
+  set(MDSL_FLAGS "${MDSL_FLAGS} -march=native")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^armv7")
+  set(MDSL_FLAGS "${MDSL_FLAGS} -march=armv7-a")
 endif()
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^armv[78]")
+  set(MDSL_FLAGS "${MDSL_FLAGS} -mfpu=neon-vfpv4")
+endif()
+set(CMAKE_CXX_FLAGS_RELEASE "${MDSL_FLAGS}")
 
 # ---------------------------------------------------------------------------
 # pigpio dependency
 # ---------------------------------------------------------------------------
-find_library(PIGPIO_LIB NAMES pigpio REQUIRED
-  HINTS /usr/lib /usr/local/lib)
+# Set PIGPIO_ROOT to a pigpio build directory when cross-compiling.
+set(PIGPIO_ROOT "" CACHE PATH "pigpio build directory")
+find_library(PIGPIO_LIB NAMES pigpio
+  HINTS ${PIGPIO_ROOT} /usr/lib /usr/local/lib)
 find_path(PIGPIO_INCLUDE NAMES pigpio.h
-  HINTS /usr/include /usr/local/include)
+  HINTS ${PIGPIO_ROOT} /usr/include /usr/local/include)
 
 if(NOT PIGPIO_LIB OR NOT PIGPIO_INCLUDE)
   message(FATAL_ERROR
@@ -31,28 +38,23 @@ if(NOT PIGPIO_LIB OR NOT PIGPIO_INCLUDE)
 endif()
 
 # ---------------------------------------------------------------------------
-# pendulum_rpi executable
-# MechanicsDSL-generated equations of motion for simple pendulum
+# Examples
 # ---------------------------------------------------------------------------
 add_executable(pendulum_rpi
-  examples/raspberry_pi_pendulum/pendulum_rpi.cpp
-)
+  examples/raspberrypi_pendulum/pendulum_rpi.cpp)
+add_executable(double_pendulum_rpi
+  examples/raspberry_pi_double_pendulum/double_pendulum_rpi.cpp)
 
-target_include_directories(pendulum_rpi PRIVATE ${PIGPIO_INCLUDE})
-
-target_link_libraries(pendulum_rpi
-  PRIVATE
-    ${PIGPIO_LIB}
-    pthread
-    m
-)
-
-target_compile_options(pendulum_rpi PRIVATE -Wall -Wextra -Wpedantic)
+foreach(target pendulum_rpi double_pendulum_rpi)
+  target_include_directories(${target} PRIVATE ${PIGPIO_INCLUDE})
+  target_link_libraries(${target} PRIVATE ${PIGPIO_LIB} pthread m)
+  target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+endforeach()
 
 # ---------------------------------------------------------------------------
 # Install
 # ---------------------------------------------------------------------------
-install(TARGETS pendulum_rpi DESTINATION bin)
+install(TARGETS pendulum_rpi double_pendulum_rpi DESTINATION bin)
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 message(STATUS "Compiler: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
